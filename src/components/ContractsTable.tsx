@@ -1,5 +1,4 @@
-import * as Table from './ui/Table';
-import { Badge } from './ui/Badge';
+import { Badge, Table } from './ui';
 import { getCollection } from 'astro:content';
 import { ContractBadge } from './ContractBadge';
 import { Box } from 'styled-system/jsx';
@@ -17,14 +16,14 @@ const rythme = {
 
 function BadgeYes() {
   return (
-    <Badge css={{ colorPalette: 'green' }} variant={'solid'}>
+    <Badge colorPalette="green" variant="solid">
       Oui
     </Badge>
   );
 }
 function BadgeNo() {
   return (
-    <Badge css={{ colorPalette: 'red' }} variant={'solid'}>
+    <Badge colorPalette="red" variant="solid">
       Non
     </Badge>
   );
@@ -32,7 +31,7 @@ function BadgeNo() {
 
 export function ContractsTable({ className }: { className?: string }) {
   return (
-    <Table.Root variant="plain" className={className} size={{ base: 'sm', smDown: 'md' }}>
+    <Table.Root className={className}>
       <Table.Head>
         <Table.Row>
           <Table.Header>Produit(s)</Table.Header>

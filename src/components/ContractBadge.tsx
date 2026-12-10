@@ -1,4 +1,4 @@
-import { Badge } from './ui/Badge';
+import { Badge } from './ui';
 import type { CollectionEntry } from 'astro:content';
 import { colors } from '~/lib/colors';
 
@@ -11,7 +11,7 @@ function getColor(index: number) {
 // It is passed in because `astro:content` can't be imported in client components.
 export function ContractBadge({ contract, position }: { contract: CollectionEntry<'contracts'>; position: number }) {
   return (
-    <Badge size="sm" variant="solid" style={{ background: getColor(position) }}>
+    <Badge size="sm" variant="solid" color="white" style={{ background: getColor(position) }}>
       {contract.data.icon} {contract.data.title}
     </Badge>
   );

@@ -16,7 +16,7 @@ import { fr } from 'date-fns/locale';
 import type { CollectionEntry } from 'astro:content';
 import { ContractBadge } from './ContractBadge';
 import { useMemo } from 'react';
-import { Button } from './ui/Button';
+import { Button } from './ui';
 import { useCalendar } from '~/hooks/useCalendar';
 
 const agendaContainerCss = css({
@@ -26,7 +26,7 @@ const agendaContainerCss = css({
 });
 
 const dateGroupCss = css({
-  borderColor: 'border.default',
+  borderColor: 'border',
   border: '1px solid',
   borderRadius: 'md',
   overflow: 'hidden',
@@ -41,14 +41,14 @@ const dateHeaderCss = css({
   fontSize: 'sm',
   fontWeight: 'medium',
   borderBottom: '1px solid',
-  borderColor: 'border.default',
+  borderColor: 'border',
 
   '&[data-is-past="false"]': {
-    bg: 'bg.subtle',
+    bg: 'gray.2',
   },
 
   '&[data-is-past="true"]': {
-    bg: 'bg.disabled',
+    bg: 'gray.3',
     color: 'fg.subtle',
   },
 });

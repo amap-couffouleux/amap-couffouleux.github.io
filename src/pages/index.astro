@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 import { ContractsTable } from '../components/ContractsTable';
-import { Heading } from '~/components/ui/Heading';
+import { Heading } from '~/components/ui';
 import { getCollection } from 'astro:content';
 import { css } from 'styled-system/css';
 import { MapContainer } from '~/components/Map';
@@ -12,17 +12,17 @@ const contracts = await getCollection('contracts', ({ data }) => data.enabled);
 ---
 
 <Layout title="AMAP Couffouleux">
-  <Heading as="h1" size="4xl" className={css({ fontWeight: 'black', mb: '4' })}>AMAP Couffouleux</Heading>
+  <Heading as="h1" className={css({ textStyle: '4xl', fontWeight: 'black', mb: '4' })}>AMAP Couffouleux</Heading>
 
   <p class={css({ mb: '4' })}>Bienvenue sur le site de l'AMAP de Couffouleux</p>
 
   <hr class={css({ mb: '10' })} />
 
-  <Heading as="h2" size="2xl" className={css({ mb: '2' })}> Les contrats </Heading>
+  <Heading as="h2" className={css({ textStyle: '2xl', mb: '2' })}> Les contrats </Heading>
 
   <ContractsTable className={css({ mb: '10' })} />
 
-  <Heading as="h2" size="2xl" className={css({ mb: '2' })}> Les distributions </Heading>
+  <Heading as="h2" className={css({ textStyle: '2xl', mb: '2' })}> Les distributions </Heading>
 
   <p>
     Tous les <strong>mardis</strong> de <strong>18h15</strong> à <strong>19h15</strong>.
@@ -36,7 +36,7 @@ const contracts = await getCollection('contracts', ({ data }) => data.enabled);
     </div>
   </Agenda>
 
-  <Heading as="h2" size="2xl" className={css({ mb: '2' })}>Informations pratiques</Heading>
+  <Heading as="h2" className={css({ textStyle: '2xl', mb: '2' })}>Informations pratiques</Heading>
 
   <p class={css({ mb: '4' })}>
     Adresse : Chemin du Port-Haut, 81800 Couffouleux<br />

@@ -24,11 +24,10 @@ const contracts = await getCollection('contracts', ({ data }) => data.enabled);
 
   <Heading as="h2" textStyle="2xl" mb="2">Les distributions</Heading>
 
-  <p>
-    Tous les <strong>mardis</strong> de <strong>18h15</strong> à <strong>19h15</strong>.
-  </p>
-
   <Agenda contracts={contracts} className={css({ mb: '10' })} client:only="preact">
+    <p>
+      Tous les <strong>mardis</strong> de <strong>18h15</strong> à <strong>19h15</strong>.
+    </p>
     <div slot="fallback">
       <div class={css({ height: '500px', textAlign: 'center', color: 'fg.muted', py: 10 })}>
         Chargement de l'agenda...

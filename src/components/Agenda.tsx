@@ -16,7 +16,7 @@ import {
 import { fr } from 'date-fns/locale';
 import type { CollectionEntry } from 'astro:content';
 import { ContractBadge } from './ContractBadge';
-import { Fragment, useMemo } from 'react';
+import { Fragment, type ReactNode, useMemo } from 'react';
 import { Button } from './ui';
 import { useCalendar } from '~/hooks/useCalendar';
 
@@ -98,9 +98,11 @@ const currentMonthFormat = new Intl.DateTimeFormat('fr-FR', { month: 'long', yea
 type AgendaProps = {
   contracts: Array<CollectionEntry<'contracts'>>;
   className?: string;
+  // Shown on the left of the month selector
+  children?: ReactNode;
 };
 
-export function Agenda({ contracts, className }: AgendaProps) {
+export function Agenda({ contracts, className, children }: AgendaProps) {
   const distributions = useMemo(() => {
     const eventsMap = new Map<string, Array<ContractWithNote>>();
 
@@ -167,16 +169,19 @@ export function Agenda({ contracts, className }: AgendaProps) {
 
   return (
     <div className={className}>
-      <HStack gap="10px" justify="flex-end" mb="4">
-        {canGoPrevious && (
-          <Button onClick={goPrevious} size="xs" variant="outline">
-            {'<'}
+      <HStack justify="space-between" flexWrap="wrap" mb="4">
+        {children}
+        <HStack gap="10px" ml="auto">
+          {canGoPrevious && (
+            <Button onClick={goPrevious} size="xs" variant="outline">
+              {'<'}
+            </Button>
+          )}
+          <span className={css({ fontWeight: 'medium' })}>{currentMonthFormat(current)}</span>
+          <Button onClick={goNext} size="xs" variant="outline">
+            {'>'}
           </Button>
-        )}
-        <span className={css({ fontWeight: 'medium' })}>{currentMonthFormat(current)}</span>
-        <Button onClick={goNext} size="xs" variant="outline">
-          {'>'}
-        </Button>
+        </HStack>
       </HStack>
 
       <div className={agendaContainerCss}>

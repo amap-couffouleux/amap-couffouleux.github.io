@@ -16,8 +16,7 @@
     "@astrojs/check": "^0.7.0",
     "@astrojs/preact": "^3.4.0",
     "astro": "^4.10.0",
-    "date-fns": "^3.6.0",
-    "dayjs": "^1.11.11",
+    "date-fns": "^4.4.0",
     "leaflet": "^1.9.4",
     "preact": "^10.22.0",
     "react": "npm:@preact/compat@latest",
@@ -28,7 +27,7 @@
   "devDependencies": {
     "@pandacss/dev": "^0.40.1",
     "@park-ui/panda-preset": "^0.37.1",
-    "@types/leaflet": "^1.9.12",
+    "@types/leaflet": "^1.9.23",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0"
   }

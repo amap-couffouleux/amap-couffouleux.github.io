@@ -29,7 +29,7 @@
     "@pandacss/preset-base": "^2.6.0",
     "@park-ui/panda-preset": "^0.37.1",
     "@types/leaflet": "^1.9.23",
-    "@types/react": "^18.3.32",
-    "@types/react-dom": "^18.3.7"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
   }
 }

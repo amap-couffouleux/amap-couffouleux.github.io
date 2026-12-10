@@ -184,6 +184,10 @@ settings:
 overrides:
   react: npm:@preact/compat@^18.3.2
   react-dom: npm:@preact/compat@^18.3.2
+  react-leaflet>react:peer: ^18.3.0 || ^19.0.0
+  react-leaflet>react-dom:peer: ^18.3.0 || ^19.0.0
+  '@react-leaflet/core>react:peer': ^18.3.0 || ^19.0.0
+  '@react-leaflet/core>react-dom:peer': ^18.3.0 || ^19.0.0
 
 importers:
 
@@ -214,8 +218,8 @@ importers:
         specifier: npm:@preact/compat@^18.3.2
         version: '@preact/compat@18.3.2(preact@11.3.0)'
       react-leaflet:
-        specifier: ^4.2.1
-        version: 4.2.1(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4)
+        specifier: ^5.0.0
+        version: 5.0.0(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4)
       typescript:
         specifier: 7.1.1-rc
         version: 7.1.1-rc
@@ -1020,12 +1024,12 @@ packages:
   '@radix-ui/colors@3.0.0':
     resolution: {integrity: sha512-FUOsGBkHrYJwCSEtWRCIfQbZG7q1e6DgxCIOe1SUQzDe/7rXXeA47s8yCn6fuTNQAj1Zq4oTFi9Yjp3wzElcxg==}
 
-  '@react-leaflet/core@2.1.0':
-    resolution: {integrity: sha512-Qk7Pfu8BSarKGqILj4x7bCSZ1pjuAPZ+qmRwH5S7mDS91VSbVVsJSrW4qA+GPrro8t69gFYVMWb1Zc4yFmPiVg==}
+  '@react-leaflet/core@3.0.0':
+    resolution: {integrity: sha512-3EWmekh4Nz+pGcr+xjf0KNyYfC3U2JjnkWsh0zcqaexYqmmB5ZhH37kz41JXGmKzpaMZCnPofBBm64i+YrEvGQ==}
     peerDependencies:
       leaflet: ^1.9.0
-      react: ^18.0.0
-      react-dom: ^18.0.0
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
 
   '@rolldown/binding-android-arm-eabi@1.2.7':
     resolution: {integrity: sha512-EypzgnYCwyVY4NDHKzGmNJT5b+XaQEBniHxsMdeIQLB/tcCzZnhqrzHpZFbX9iaxx+5RiB8caATBtfvZP7zVxQ==}
@@ -2576,12 +2580,12 @@ packages:
   radix3@1.1.2:
     resolution: {integrity: sha512-b484I/7b8rDEdSDKckSSBA8knMpcdsXudlE/LNL639wFoHKwLbEkQFZHWEYwDC0wa0FKUcCY+GAF73Z7wxNVFA==}
 
-  react-leaflet@4.2.1:
-    resolution: {integrity: sha512-p9chkvhcKrWn/H/1FFeVSqLdReGwn2qmiobOQGO3BifX+/vV/39qhY8dGqbdcPh1e6jxh/QHriLXr7a4eLFK4Q==}
+  react-leaflet@5.0.0:
+    resolution: {integrity: sha512-CWbTpr5vcHw5bt9i4zSlPEVQdTVcML390TjeDG0cK59z1ylexpqC6M1PJFjV8jD7CF+ACBFsLIDs6DRMoLEofw==}
     peerDependencies:
       leaflet: ^1.9.0
-      react: ^18.0.0
-      react-dom: ^18.0.0
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
 
   readdirp@5.1.1:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
@@ -3836,7 +3840,7 @@ snapshots:
 
   '@radix-ui/colors@3.0.0': {}
 
-  '@react-leaflet/core@2.1.0(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4)':
+  '@react-leaflet/core@3.0.0(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4)':
     dependencies:
       leaflet: 1.9.4
       react: '@preact/compat@18.3.2(preact@11.3.0)'
@@ -5756,9 +5760,9 @@ snapshots:
 
   radix3@1.1.2: {}
 
-  react-leaflet@4.2.1(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4):
+  react-leaflet@5.0.0(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4):
     dependencies:
-      '@react-leaflet/core': 2.1.0(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4)
+      '@react-leaflet/core': 3.0.0(@preact/compat@18.3.2(preact@11.3.0))(@preact/compat@18.3.2(preact@11.3.0))(leaflet@1.9.4)
       leaflet: 1.9.4
       react: '@preact/compat@18.3.2(preact@11.3.0)'
       react-dom: '@preact/compat@18.3.2(preact@11.3.0)'

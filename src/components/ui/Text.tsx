@@ -28,7 +28,7 @@ export type TextProps<C extends React.ElementType> = PolymorphicComponentPropWit
 type PolymorphicComponent = <C extends React.ElementType = 'p'>(props: TextProps<C>) => React.ReactNode | null;
 
 export const Text: PolymorphicComponent = React.forwardRef(
-  <C extends React.ElementType = 'p'>(props: TextProps<C>, ref?: PolymorphicRef<C>) => {
+  <C extends React.ElementType = 'p'>(props: Omit<TextProps<C>, 'ref'>, ref: React.ForwardedRef<unknown>) => {
     const [variantProps, textProps] = text.splitVariantProps(props);
     const [cssProps, localProps] = splitCssProps(textProps);
     const { className, as, ...otherProps } = localProps;

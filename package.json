@@ -7,13 +7,12 @@
     "prepare": "panda codegen",
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro sync && tsc --noEmit --runExternalCode && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@ark-ui/react": "^5.40.1",
-    "@astrojs/check": "^0.9.12",
     "@astrojs/preact": "^6.1.6",
     "astro": "^7.4.14",
     "date-fns": "^4.4.0",
@@ -22,9 +21,10 @@
     "react": "npm:@preact/compat@^18.3.2",
     "react-dom": "npm:@preact/compat@^18.3.2",
     "react-leaflet": "^4.2.1",
-    "typescript": "~6.0.3"
+    "typescript": "7.1.1-rc"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.0",
     "@pandacss/dev": "^2.6.0",
     "@pandacss/preset-base": "^2.6.0",
     "@park-ui/panda-preset": "^0.37.1",

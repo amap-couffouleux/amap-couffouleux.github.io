@@ -8,6 +8,12 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react"
   },
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ],
   "include": [".astro/types.d.ts", "src", "styled-system"],
   "exclude": ["dist"]
 }

@@ -1,13 +1,12 @@
 ---
-import { css, cx } from '../../styled-system/css';
-import { flex } from '../../styled-system/patterns';
+import { css } from 'styled-system/css';
+import { container } from 'styled-system/patterns';
 import { ThemeIcon } from '~/components/ThemeIcon';
-import { container } from '../../styled-system/patterns';
 
 const headerStyles = css({
   position: 'sticky',
   top: 0,
-  bg: 'bg.default/75',
+  bg: 'gray.surface.bg/75',
   backdropFilter: 'auto',
   backdropBlur: 'sm',
   zIndex: 'sticky'
@@ -15,7 +14,7 @@ const headerStyles = css({
 ---
 
 <header class={headerStyles}>
-  <div class={cx(container(), flex({ justify: 'space-between' }))}>
+  <div class={container({ display: 'flex', justifyContent: 'space-between' })}>
     <p>AMAP Couffouleux</p>
     <ThemeIcon client:only />
   </div>

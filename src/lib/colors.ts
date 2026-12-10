@@ -3,11 +3,6 @@
 // variant 8
 export const colors = {
   gray: '#6e6e6e',
-  // mauve: '#6f6d78',
-  // slate: '#696e77',
-  // sage: '#63706b',
-  // olive: '#687066',
-  // sand: '#6f6d66',
   tomato: '#e54d2e',
   red: '#e5484d',
   ruby: '#e54666',
@@ -34,40 +29,3 @@ export const colors = {
   mint: '#86ead4',
   sky: '#7ce2fe',
 };
-
-// Variant 10
-// export const colors = {
-//   // gray: '#7b7b7b',
-//   // mauve: '#7c7a85',
-//   // slate: '#777b84',
-//   // sage: '#717d79',
-//   // olive: '#767d74',
-//   // sand: '#7c7b74',
-//   tomato: '#ec6142',
-//   red: '#ec5d5e',
-//   ruby: '#ec5a72',
-//   crimson: '#ee518a',
-//   pink: '#de51a8',
-//   plum: '#b658c4',
-//   purple: '#9a5cd0',
-//   violet: '#7d66d9',
-//   iris: '#6e6ade',
-//   indigo: '#5472e4',
-//   blue: '#3b9eff',
-//   cyan: '#23afd0',
-//   teal: '#0eb39e',
-//   jade: '#27b08b',
-//   green: '#33b074',
-//   grass: '#53b365',
-//   // bronze: '#ae8c7e',
-//   gold: '#a39073',
-//   // brown: '#b88c67',
-//   orange: '#ff801f',
-//   amber: '#ffd60a',
-//   yellow: '#ffff57',
-//   // lime: '#d4ff70',
-//   mint: '#a8f5e5',
-//   sky: '#a8eeff',
-// };
-
-export type Colors = keyof typeof colors;

@@ -1,8 +1,9 @@
-import { z, defineCollection } from 'astro:content';
-// import { colors, type Colors } from '~/lib/colors';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const contracts = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/contracts' }),
   schema: z.object({
     title: z.string(),
     icon: z.string(),
@@ -17,7 +18,6 @@ const contracts = defineCollection({
         note: z.string().optional(),
       })
     ),
-    // color: z.custom<Colors>((v) => Object.keys(colors).includes(v as string)),
   }),
 });
 

@@ -17,9 +17,9 @@ for (const contract of contracts) {
     const key = distribution.date.toISOString().slice(0, 10);
 
     if (!events.has(key)) {
-      events.set(key, [contract.slug]);
+      events.set(key, [contract.id]);
     } else {
-      events.set(key, [...events.get(key), contract.slug]);
+      events.set(key, [...events.get(key), contract.id]);
     }
   }
 }

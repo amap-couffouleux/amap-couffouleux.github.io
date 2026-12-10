@@ -246,7 +246,10 @@ export function Agenda({ contracts, className }: AgendaProps) {
                     <div className={distributionListCss}>
                       {item.contracts.map((contractWithNote, contractIndex) => (
                         <div key={contractIndex} className={distributionItemCss}>
-                          <ContractBadge contract={contractWithNote.contract} />
+                          <ContractBadge
+                            contract={contractWithNote.contract}
+                            position={contracts.findIndex((c) => c.id === contractWithNote.contract.id)}
+                          />
                           {contractWithNote.note && (
                             <>
                               <span className={distributionNoteCss}>→</span>

@@ -1,17 +1,15 @@
 import { Badge } from './ui/Badge';
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { colors } from '~/lib/colors';
-
-const contracts = await getCollection('contracts', ({ data }) => data.enabled);
 
 function getColor(index: number) {
   const colorsArray = Object.values(colors);
   return colorsArray[index * 2];
 }
 
-export function ContractBadge({ contract }: { contract: (typeof contracts)[number] }) {
-  const position = contracts.findIndex((c) => c.slug === contract.slug);
-
+// `position` is the contract index among enabled contracts; it picks the badge color.
+// It is passed in because `astro:content` can't be imported in client components.
+export function ContractBadge({ contract, position }: { contract: CollectionEntry<'contracts'>; position: number }) {
   return (
     <Badge size="sm" variant="solid" style={{ background: getColor(position) }}>
       {contract.data.icon} {contract.data.title}

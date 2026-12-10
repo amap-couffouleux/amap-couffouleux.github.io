@@ -46,10 +46,10 @@ export function ContractsTable({ className }: { className?: string }) {
         </Table.Row>
       </Table.Head>
       <Table.Body>
-        {contracts.map((contract) => (
+        {contracts.map((contract, position) => (
           <Table.Row key={contract.id}>
             <Table.Cell>
-              <ContractBadge contract={contract} />
+              <ContractBadge contract={contract} position={position} />
               <Box css={{ display: { sm: 'none' }, fontSize: 'xs', lineHeight: '1', mt: 1.5 }}>
                 &nbsp;{contract.data.from}
               </Box>

@@ -77,16 +77,14 @@ export default defineConfig({
       container: {
         defaultValues: {
           maxWidth: '5xl',
-          p: 2,
-          // Panda v2 lets the pattern's px win over p, so restate the inline padding explicitly
+          py: 2,
           px: { base: 2, md: 6, lg: 8 },
         },
       },
     },
   },
 
-  include: ['./src/**/*.{ts,tsx,js,jsx,astro}'],
-  exclude: [],
+  include: ['./src/**/*.{ts,tsx,astro}'],
   jsxFramework: 'react',
   outdir: 'styled-system',
 });

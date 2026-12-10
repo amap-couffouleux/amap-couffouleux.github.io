@@ -1,5 +1,6 @@
-import { css } from '../../styled-system/css';
+import { css } from 'styled-system/css';
 import { HStack } from 'styled-system/jsx';
+import { hstack, stack } from 'styled-system/patterns';
 import {
   format,
   formatISO9075,
@@ -15,37 +16,24 @@ import {
 import { fr } from 'date-fns/locale';
 import type { CollectionEntry } from 'astro:content';
 import { ContractBadge } from './ContractBadge';
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import { Button } from './ui';
 import { useCalendar } from '~/hooks/useCalendar';
 
-const agendaContainerCss = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 4,
-});
+const agendaContainerCss = stack({ gap: 4 });
 
 const dateGroupCss = css({
-  borderColor: 'border',
-  border: '1px solid',
+  borderWidth: '1px',
   borderRadius: 'md',
   overflow: 'hidden',
 });
 
-const dateHeaderCss = css({
-  display: 'flex',
-  alignItems: 'center',
+const dateHeaderCss = hstack({
   gap: 4,
-  paddingBlock: 3,
-  paddingInline: 3,
-  fontSize: 'sm',
+  p: 3,
   fontWeight: 'medium',
-  borderBottom: '1px solid',
-  borderColor: 'border',
-
-  '&[data-is-past="false"]': {
-    bg: 'gray.2',
-  },
+  borderBottomWidth: '1px',
+  bg: 'gray.2',
 
   '&[data-is-past="true"]': {
     bg: 'gray.3',
@@ -53,32 +41,21 @@ const dateHeaderCss = css({
   },
 });
 
-const dataHeaderTitleCss = css({
+const dateHeaderTitleCss = css({
   fontWeight: 'semibold',
   fontSize: 'md',
 });
 
-const distributionListCss = css({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 2,
-  padding: 3,
-});
+const distributionListCss = stack({ gap: 2, p: 3 });
 
-const distributionItemCss = css({
-  display: 'flex',
-  alignItems: 'center',
-  gap: 2,
-});
+const distributionItemCss = hstack({ gap: 2 });
 
 const distributionNoteCss = css({
   color: 'fg.muted',
   fontSize: 'sm',
 });
 
-const todayIndicatorCss = css({
-  display: 'flex',
-  alignItems: 'center',
+const todayIndicatorCss = hstack({
   gap: 2,
   color: 'blue.9',
   fontWeight: 'medium',
@@ -86,9 +63,9 @@ const todayIndicatorCss = css({
 
   '&::before': {
     content: '""',
-    width: '8px',
-    height: '8px',
-    borderRadius: '50%',
+    width: '2',
+    height: '2',
+    borderRadius: 'full',
     bg: 'blue.9',
     flexShrink: 0,
   },
@@ -102,7 +79,7 @@ const todayIndicatorCss = css({
 });
 
 const emptyDistributionCss = css({
-  padding: 3,
+  p: 3,
   color: 'fg.muted',
 });
 
@@ -190,9 +167,9 @@ export function Agenda({ contracts, className }: AgendaProps) {
 
   return (
     <div className={className}>
-      <HStack gap="10px" justify="flex-end" className={css({ mb: 4 })}>
+      <HStack gap="10px" justify="flex-end" mb="4">
         {canGoPrevious && (
-          <Button onClick={goPrevious} size="xs" variant="outline" disabled={!canGoPrevious}>
+          <Button onClick={goPrevious} size="xs" variant="outline">
             {'<'}
           </Button>
         )}
@@ -203,68 +180,48 @@ export function Agenda({ contracts, className }: AgendaProps) {
       </HStack>
 
       <div className={agendaContainerCss}>
-        {agendaItems.length === 0 ? (
-          <div className={css({ textAlign: 'center', color: 'fg.muted', py: 8 })}>Aucune distribution prévue</div>
-        ) : (
-          <>
-            {agendaItems.map((item) => {
-              const isPast = isBefore(item.date, today) && !isSameDay(item.date, today);
-              const isTodayDate = isSameDay(item.date, today);
-              const dateKey = formatISO9075(item.date, { representation: 'date' });
+        {agendaItems.map((item) => {
+          const isPast = isBefore(item.date, today) && !isSameDay(item.date, today);
+          const isTodayDate = isSameDay(item.date, today);
+          const showTodayIndicator =
+            !isTodayDate && firstUpcomingEvent && item.date.getTime() === firstUpcomingEvent.date.getTime();
 
-              if (item.contracts.length <= 0) {
-                return (
-                  <div key={`empty-${dateKey}`} className={dateGroupCss}>
-                    <div className={dateHeaderCss} data-is-today={isTodayDate} data-is-past={isPast}>
-                      <div className={dataHeaderTitleCss} data-is-today={isTodayDate}>
-                        {format(item.date, 'EEEE d MMMM yyyy', { locale: fr })}
+          return (
+            <Fragment key={formatISO9075(item.date, { representation: 'date' })}>
+              {showTodayIndicator && (
+                <div className={todayIndicatorCss}>
+                  <span>Aujourd'hui - {format(today, 'EEEE d MMMM yyyy', { locale: fr })}</span>
+                </div>
+              )}
+              <div className={dateGroupCss}>
+                <div className={dateHeaderCss} data-is-past={isPast}>
+                  <div className={dateHeaderTitleCss}>{format(item.date, 'EEEE d MMMM yyyy', { locale: fr })}</div>
+                  {isTodayDate && <div className={css({ fontSize: 'xs', color: 'blue.9' })}>Aujourd'hui</div>}
+                </div>
+                {item.contracts.length > 0 ? (
+                  <div className={distributionListCss}>
+                    {item.contracts.map((contractWithNote, contractIndex) => (
+                      <div key={contractIndex} className={distributionItemCss}>
+                        <ContractBadge
+                          contract={contractWithNote.contract}
+                          position={contracts.findIndex((c) => c.id === contractWithNote.contract.id)}
+                        />
+                        {contractWithNote.note && (
+                          <>
+                            <span className={distributionNoteCss}>→</span>
+                            <span className={distributionNoteCss}>{contractWithNote.note}</span>
+                          </>
+                        )}
                       </div>
-                      {isTodayDate && <div className={css({ fontSize: 'xs', color: 'blue.9' })}>Aujourd'hui</div>}
-                    </div>
-                    <div className={emptyDistributionCss}>😢 Aucune distribution ce jour</div>
+                    ))}
                   </div>
-                );
-              }
-
-              const isFirstUpcoming = firstUpcomingEvent && item.date.getTime() === firstUpcomingEvent.date.getTime();
-              const showTodayIndicator = !isTodayDate && isFirstUpcoming;
-
-              return (
-                <>
-                  {showTodayIndicator && (
-                    <div key="today-indicator" className={todayIndicatorCss}>
-                      <span>Aujourd'hui - {format(today, 'EEEE d MMMM yyyy', { locale: fr })}</span>
-                    </div>
-                  )}
-                  <div key={dateKey} className={dateGroupCss}>
-                    <div className={dateHeaderCss} data-is-today={isTodayDate} data-is-past={isPast}>
-                      <div className={dataHeaderTitleCss} data-is-today={isTodayDate}>
-                        {format(item.date, 'EEEE d MMMM yyyy', { locale: fr })}
-                      </div>
-                      {isTodayDate && <div className={css({ fontSize: 'xs', color: 'blue.9' })}>Aujourd'hui</div>}
-                    </div>
-                    <div className={distributionListCss}>
-                      {item.contracts.map((contractWithNote, contractIndex) => (
-                        <div key={contractIndex} className={distributionItemCss}>
-                          <ContractBadge
-                            contract={contractWithNote.contract}
-                            position={contracts.findIndex((c) => c.id === contractWithNote.contract.id)}
-                          />
-                          {contractWithNote.note && (
-                            <>
-                              <span className={distributionNoteCss}>→</span>
-                              <span className={distributionNoteCss}>{contractWithNote.note}</span>
-                            </>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              );
-            })}
-          </>
-        )}
+                ) : (
+                  <div className={emptyDistributionCss}>😢 Aucune distribution ce jour</div>
+                )}
+              </div>
+            </Fragment>
+          );
+        })}
       </div>
     </div>
   );

@@ -14,28 +14,13 @@ const rythme = {
   yearly: 'annuel',
 } as const;
 
-function BadgeYes() {
-  return (
-    <Badge colorPalette="green" variant="solid">
-      Oui
-    </Badge>
-  );
-}
-function BadgeNo() {
-  return (
-    <Badge colorPalette="red" variant="solid">
-      Non
-    </Badge>
-  );
-}
-
 export function ContractsTable({ className }: { className?: string }) {
   return (
     <Table.Root className={className}>
       <Table.Head>
         <Table.Row>
           <Table.Header>Produit(s)</Table.Header>
-          <Table.Header css={{ display: { smDown: 'none' } }}>Origine</Table.Header>
+          <Table.Header hideBelow="sm">Origine</Table.Header>
           <Table.Header>Rythme</Table.Header>
           <Table.Header>
             Inscription
@@ -49,13 +34,17 @@ export function ContractsTable({ className }: { className?: string }) {
           <Table.Row key={contract.id}>
             <Table.Cell>
               <ContractBadge contract={contract} position={position} />
-              <Box css={{ display: { sm: 'none' }, fontSize: 'xs', lineHeight: '1', mt: 1.5 }}>
+              <Box hideFrom="sm" fontSize="xs" lineHeight="1" mt="1.5">
                 &nbsp;{contract.data.from}
               </Box>
             </Table.Cell>
-            <Table.Cell css={{ display: { smDown: 'none' } }}> {contract.data.from}</Table.Cell>
+            <Table.Cell hideBelow="sm">{contract.data.from}</Table.Cell>
             <Table.Cell>{rythme[contract.data.rythme]}</Table.Cell>
-            <Table.Cell>{contract.data.isOpened ? <BadgeYes /> : <BadgeNo />}</Table.Cell>
+            <Table.Cell>
+              <Badge colorPalette={contract.data.isOpened ? 'green' : 'red'} variant="solid">
+                {contract.data.isOpened ? 'Oui' : 'Non'}
+              </Badge>
+            </Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>

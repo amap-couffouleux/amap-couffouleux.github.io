@@ -6,7 +6,7 @@ import { type LatLngExpression } from 'leaflet';
 import { css } from 'styled-system/css';
 
 const coords = [43.82037, 1.72863] satisfies LatLngExpression;
-const zoom = 18;
+const zoom = 17;
 
 export function MapContainer() {
   return (

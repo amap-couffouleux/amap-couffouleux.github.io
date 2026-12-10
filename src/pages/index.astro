@@ -9,20 +9,6 @@ import { MapContainer } from '~/components/Map';
 import { Agenda } from '~/components/Agenda';
 
 const contracts = await getCollection('contracts', ({ data }) => data.enabled);
-
-const events = new Map();
-
-for (const contract of contracts) {
-  for (const distribution of contract.data.distributions) {
-    const key = distribution.date.toISOString().slice(0, 10);
-
-    if (!events.has(key)) {
-      events.set(key, [contract.id]);
-    } else {
-      events.set(key, [...events.get(key), contract.id]);
-    }
-  }
-}
 ---
 
 <Layout title="AMAP Couffouleux">

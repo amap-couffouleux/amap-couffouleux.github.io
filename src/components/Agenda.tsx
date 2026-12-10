@@ -190,7 +190,7 @@ export function Agenda({ contracts, className }: AgendaProps) {
 
   return (
     <div className={className}>
-      <HStack className={css({ gap: 4, mb: 4, justifyContent: 'flex-end', alignItems: 'center' })}>
+      <HStack gap="10px" justify="flex-end" className={css({ mb: 4 })}>
         {canGoPrevious && (
           <Button onClick={goPrevious} size="xs" variant="outline" disabled={!canGoPrevious}>
             {'<'}

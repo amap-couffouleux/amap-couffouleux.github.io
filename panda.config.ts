@@ -17,6 +17,8 @@ export default defineConfig({
         defaultValues: {
           maxWidth: '5xl',
           p: 2,
+          // Panda v2 lets the pattern's px win over p, so restate the inline padding explicitly
+          px: { base: 2, md: 6, lg: 8 },
         },
       },
     },
